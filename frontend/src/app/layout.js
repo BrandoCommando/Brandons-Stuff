@@ -1,4 +1,5 @@
 import "./globals.css";
+import FloatingCartButton from "../components/FloatingCartButton";
 
 export const metadata = {
   title: "Headless Shopify Storefront",
@@ -8,7 +9,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <FloatingCartButton />
+      </body>
     </html>
   );
 }

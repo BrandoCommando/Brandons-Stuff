@@ -39,12 +39,14 @@ export default function CartClient() {
     if (!cart?.id) return;
     const next = await updateCartLine(cart.id, lineId, quantity);
     setCart(next);
+    window.dispatchEvent(new Event("cart-updated"));
   }
 
   async function removeLine(lineId) {
     if (!cart?.id) return;
     const next = await removeCartLine(cart.id, lineId);
     setCart(next);
+    window.dispatchEvent(new Event("cart-updated"));
   }
 
   if (loading) return <p>Loading cart...</p>;

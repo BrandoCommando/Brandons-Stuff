@@ -15,6 +15,7 @@ export default function AddToCartButton({ variantId }) {
       cart = await createCartWithCustomer([line], customerToken || undefined);
       window.localStorage.setItem("cartId", cart.id);
     }
+    window.dispatchEvent(new Event("cart-updated"));
     window.location.href = "/cart";
   }
 
