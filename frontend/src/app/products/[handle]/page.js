@@ -21,7 +21,7 @@ export default async function ProductPage({ params }) {
         />
       )}
       <p>{product.description}</p>
-      <h2>Variants</h2>
+      {product.variants.length > 1 ? <h2>Variants</h2> : null}
       <VariantSelector variants={product.variants} />
     </main>
   );

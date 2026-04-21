@@ -8,8 +8,8 @@ export default async function HomePage() {
 
   return (
     <main>
-      <h1>Brandon's Stuff to Sell</h1>
-      <p>Browse products from my Shopify store.</p>
+      <h1>Brandon's Store</h1>
+      <p>Browse my products.</p>
       <p>
         <a href="/cart">Cart</a> | <a href="/account">Account</a>
       </p>

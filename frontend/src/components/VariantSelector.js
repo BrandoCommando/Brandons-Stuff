@@ -21,6 +21,23 @@ export default function VariantSelector({ variants }) {
     return <p>No variants found.</p>;
   }
 
+  if (variants.length === 1) {
+    const onlyVariant = variants[0];
+    return (
+      <div className="card" style={{ padding: "12px" }}>
+        <p>{formatMoney(onlyVariant.price)}</p>
+        <p>{onlyVariant.availableForSale ? "In stock" : "Out of stock"}</p>
+        {onlyVariant.availableForSale ? (
+          <AddToCartButton variantId={onlyVariant.id} />
+        ) : (
+          <button className="button" disabled>
+            Unavailable
+          </button>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="card" style={{ padding: "12px" }}>
       <label htmlFor="variant-select">
