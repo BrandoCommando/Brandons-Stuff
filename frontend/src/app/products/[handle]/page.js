@@ -12,13 +12,17 @@ export default async function ProductPage({ params }) {
       <a href="/">Back to products</a>
       <h1>{product.title}</h1>
       {product.featuredImage?.url && (
-        <Image
-          src={product.featuredImage.url}
-          alt={product.featuredImage.altText || product.title}
-          width={920}
-          height={540}
-          style={{ width: "100%", height: "auto", maxHeight: "420px", objectFit: "cover" }}
-        />
+        <div style={{ width: "100%" }}>
+          <Image
+            src={product.featuredImage.url}
+            alt={product.featuredImage.altText || product.title}
+            width={product.featuredImage.width || 920}
+            height={product.featuredImage.height || 540}
+            sizes="(max-width: 980px) 100vw, 980px"
+            style={{ width: "100%", height: "auto", objectFit: "contain" }}
+            priority
+          />
+        </div>
       )}
       <p>{product.description}</p>
       {product.variants.length > 1 ? <h2>Variants</h2> : null}

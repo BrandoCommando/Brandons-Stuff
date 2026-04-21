@@ -36,6 +36,8 @@ app.get("/products", async (_req, res) => {
             featuredImage {
               url
               altText
+              width
+              height
             }
             priceRange {
               minVariantPrice {
@@ -69,6 +71,8 @@ app.get("/products/:handle", async (req, res) => {
         featuredImage {
           url
           altText
+          width
+          height
         }
         variants(first: 50) {
           edges {
